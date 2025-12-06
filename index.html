@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kuromi — WhatsApp Bot</title>
+
+<style>
+/* ====================== THEME ====================== */
+:root {
+    --pink: #ec4899;
+    --pink-soft: #fda4af;
+    --bg: #060606;
+    --card: rgba(255,255,255,0.05);
+    --border: rgba(255,255,255,0.15);
+    --muted: #a1a1a1;
+    --text: #e2e2e2;
+}
+
+body {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+/* ====================== HEADER ====================== */
+header {
+    width: 100%;
+    padding: 16px 0;
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    backdrop-filter: blur(20px);
+    background: rgba(0,0,0,0.55);
+    border-bottom: 1px solid rgba(255,255,255,.07);
+}
+
+nav {
+    width: 92%;
+    max-width: 1300px;
+    margin: auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav .logo {
+    color: var(--pink);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: .5px;
+}
+
+nav ul {
+    display: flex;
+    gap: 24px;
+    list-style: none;
+}
+
+nav a:hover { color: var(--pink); }
+
+/* ====================== BUTTONS ====================== */
+.btn {
+    padding: 12px 22px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+    display: inline-block;
+}
+
+.btn-primary {
+    background: var(--pink);
+    color: white;
+    box-shadow: 0 0 25px rgba(236,72,153,.45);
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(236,72,153,.6);
+}
+
+.btn-outline {
+    border: 1px solid var(--pink);
+    color: var(--pink);
+}
+
+.btn-outline:hover {
+    background: rgba(236,72,153,.18);
+    transform: translateY(-4px);
+}
+
+/* ====================== LAYOUT ====================== */
+.container {
+    width: 92%;
+    max-width: 1300px;
+    margin: auto;
+    padding: 55px 0;
+}
+
+/* ====================== HERO ====================== */
+.hero {
+    display: grid;
+    gap: 70px;
+    padding-top: 50px;
+}
+
+@media (min-width: 900px) {
+    .hero { grid-template-columns: 1.5fr 1fr; }
+}
+
+.tag {
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    background: rgba(236,72,153,.18);
+    border: 1px solid rgba(236,72,153,.4);
+    color: var(--pink);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+h1 {
+    margin: 18px 0;
+    font-size: 42px;
+    font-weight: 700;
+}
+
+@media (min-width: 900px) {
+    h1 { font-size: 62px; }
+}
+
+.gradient {
+    background: linear-gradient(90deg, var(--pink), var(--pink-soft));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* ====================== GLASS CARD ====================== */
+.glass-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 22px;
+    padding: 26px;
+    backdrop-filter: blur(25px);
+    position: relative;
+    overflow: hidden;
+}
+
+.glass-card::before {
+    content: "";
+    position: absolute;
+    top: -35%;
+    left: -5%;
+    width: 320px;
+    height: 320px;
+    background: radial-gradient(circle, rgba(236,72,153,.22), transparent 75%);
+    filter: blur(55px);
+    z-index: -1;
+}
+
+.mini-card {
+    background: rgba(255,255,255,.09);
+    border: 1px solid rgba(255,255,255,.12);
+    padding: 14px;
+    border-radius: 14px;
+    backdrop-filter: blur(20px);
+}
+
+/* status glow */
+.dot {
+    width: 12px;
+    height: 12px;
+    background: #10b981;
+    border-radius: 50%;
+    animation: pulse 1s infinite alternate;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.4; transform: scale(.75); }
+    100% { opacity: 1; transform: scale(1.2); }
+}
+
+/* ====================== GRID ====================== */
+.grid { display: grid; gap: 20px; }
+
+@media (min-width: 600px) {
+    .grid-2 { grid-template-columns: repeat(2,1fr); }
+    .grid-3 { grid-template-columns: repeat(3,1fr); }
+    .grid-4 { grid-template-columns: repeat(4,1fr); }
+}
+
+/* ====================== FEATURES ====================== */
+.feature-box {
+    padding: 30px;
+    text-align: center;
+    border-radius: 18px;
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    backdrop-filter: blur(22px);
+    transition: .25s;
+}
+
+.feature-box:hover {
+    border-color: var(--pink);
+    transform: translateY(-6px);
+}
+
+/* ====================== PRICING ====================== */
+.price-card {
+    background: rgba(255,255,255,.06);
+    padding: 24px;
+    border-radius: 18px;
+    border: 1px solid rgba(255,255,255,.12);
+    backdrop-filter: blur(22px);
+    transition: .25s;
+}
+
+.price-card:hover {
+    border-color: var(--pink);
+    transform: translateY(-6px);
+    box-shadow: 0 0 25px rgba(236,72,153,.25);
+}
+
+/* ====================== CTA BELI ====================== */
+.cta-buy {
+    margin-top: 90px;
+    padding: 45px;
+    background: rgba(255,255,255,.06);
+    border-radius: 24px;
+    backdrop-filter: blur(20px);
+    text-align: center;
+    border: 1px solid rgba(255,255,255,.12);
+    box-shadow: 0 0 25px rgba(236,72,153,.2);
+}
+
+/* ====================== FOOTER ====================== */
+footer {
+    margin-top: 100px;
+    padding: 55px 0;
+    background: #0c0c0c;
+    border-top: 1px solid rgba(255,255,255,.07);
+}
+
+.footer-grid {
+    display: grid;
+    gap: 30px;
+}
+
+@media (min-width: 700px) {
+    .footer-grid { grid-template-columns: 1.5fr 1fr 1fr; }
+}
+
+.footer-title {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.footer-muted {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 15px;
+}
+
+.footer-bottom {
+    margin-top: 35px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--muted);
+}
+
+/* ================= FLOATING BUTTON ================= */
+.floating-buy {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    background: var(--pink);
+    padding: 14px 22px;
+    border-radius: 40px;
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 0 25px rgba(236,72,153,.35);
+    z-index: 999;
+    transition: .25s;
+}
+
+.floating-buy:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 35px rgba(236,72,153,.55);
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ====================== HEADER ====================== -->
+<header>
+    <nav>
+        <div class="logo">Kuromi Bot</div>
+        <ul>
+            <li><a href="#features">Fitur</a></li>
+            <li><a href="#pricing">Harga</a></li>
+            <li><a href="#panduan-jadibot">Panduan JadiBot</a></li>
+            <li><a href="https://wa.me/6283190004491?text=Halo%20Bang%20Rezza" target="_blank">Kontak</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div class="container">
+
+<!-- ====================== HERO ====================== -->
+<section class="hero">
+
+    <div>
+        <div class="tag">✨ Official WhatsApp Bot – Kuromi</div>
+
+        <h1>
+            Kuromi — Bot WhatsApp Premium
+            <span class="gradient">1000+ Fitur All-in-One</span>
+        </h1>
+
+        <p style="color:var(--muted); font-size:17px; max-width:550px;">
+            Bot WhatsApp serbaguna untuk kebutuhan harian, AI, downloader, admin tools,
+            keamanan, game, hiburan dan otomatisasi — semuanya stabil 24/7.
+        </p>
+
+        <div style="margin-top:30px; display:flex; gap:14px; flex-wrap:wrap;">
+            <a href="#pricing" class="btn btn-primary">Lihat Harga Premium →</a>
+
+            <a href="https://wa.me/6283190004491?text=Halo%20Kuromi%20Bot"
+               class="btn btn-outline" target="_blank">
+                Chat Bot Sekarang
+            </a>
+
+            <a href="https://wa.me/6283190004491?text=.jadibot-trial"
+               class="btn"
+               style="border:1px solid #10b981; color:#10b981;">
+                JadiBot Trial Gratis
+            </a>
+        </div>
+
+        <div class="grid grid-3" style="margin-top:40px; font-size:15px;">
+            <div><b>24/7</b><br><span style="color:var(--muted)">Online</span></div>
+            <div><b>1000+ Fitur</b><br><span style="color:var(--muted)">Selalu update</span></div>
+            <div><b>Owner</b><br><span style="color:var(--muted)">Rezza</span></div>
+        </div>
+    </div>
+
+    <!-- CARD KANAN -->
+    <div class="glass-card">
+        <div style="display:flex; justify-content:space-between;">
+            <div>
+                <p style="font-size:12px; color:var(--muted)">Status Bot</p>
+                <p style="display:flex; gap:6px; align-items:center; font-weight:600;">
+                    <span class="dot"></span> Online & Ready
+                </p>
+            </div>
+            <div style="background:rgba(236,72,153,.22); padding:12px; border-radius:14px;">⚡</div>
+        </div>
+
+        <div class="grid grid-2" style="margin-top:22px;">
+            <div class="mini-card">
+                <p style="color:var(--muted); font-size:13px;">Nomor Bot</p>
+                <b>+6283190004491</b>
+            </div>
+
+            <div class="mini-card">
+                <p style="color:var(--muted); font-size:13px;">Owner</p>
+                <b>Rezza</b>
+            </div>
+
+            <div class="mini-card">
+                <p style="color:var(--muted); font-size:13px;">Group Bot</p>
+                <a href="https://chat.whatsapp.com/G7SiClGE7tO8SrOlxebJDL?mode=wwt" style="color:var(--pink);">
+                    Join Group →
+                </a>
+            </div>
+
+            <div class="mini-card">
+                <p style="color:var(--muted); font-size:13px;">Script Bot</p>
+                <a href="https://example.com/script-bot" style="color:var(--pink);">Beli Script →</a>
+            </div>
+        </div>
+
+        <p style="margin-top:20px; padding-top:12px; border-top:1px solid var(--border); color:var(--muted);">
+            ✔ Anti spam • Auto backup • Free update otomatis • Stabil 24/7
+        </p>
+    </div>
+
+</section>
+
+<!-- ====================== FITUR ====================== -->
+<h2 id="features" style="margin-top:100px; font-size:32px; font-weight:600;">Kenapa Memilih Kuromi?</h2>
+
+<div class="grid grid-3" style="margin-top:30px;">
+
+    <div class="feature-box">
+        <h3 class="gradient" style="font-size:22px;">1000+ Fitur</h3>
+        <p style="color:var(--muted)">Downloader, AI, admin tools, system, game, roleplay, dan banyak lainnya.</p>
+    </div>
+
+    <div class="feature-box">
+        <h3 class="gradient" style="font-size:22px;">Stabil 24/7</h3>
+        <p style="color:var(--muted)">Server menyala terus tanpa lag dan downtime.</p>
+    </div>
+
+    <div class="feature-box">
+        <h3 class="gradient" style="font-size:22px;">Auto Update</h3>
+        <p style="color:var(--muted)">Bot terus diperbarui, fitur baru masuk otomatis.</p>
+    </div>
+
+</div>
+
+<!-- ====================== PRICING ====================== -->
+<h2 id="pricing" style="margin-top:100px; font-size:32px; font-weight:600;">Paket Harga Kuromi</h2>
+
+<div class="grid grid-4" style="margin-top:35px;">
+
+    <div class="price-card">
+        <b style="font-size:18px;">Premium User</b>
+        <p style="color:var(--pink); font-size:22px; margin:6px 0;">
+            Rp 10.000 <span style="color:var(--muted); font-size:12px;">/bulan</span>
+        </p>
+        <ul style="color:var(--muted); font-size:14px;">
+            <li>Akses semua fitur premium</li>
+            <li>Limit tinggi</li>
+            <li>Support prioritas</li>
+            <li>Update rutin</li>
+        </ul>
+    </div>
+
+    <div class="price-card">
+        <b style="font-size:18px;">JadiBot</b>
+        <p style="color:var(--pink); font-size:22px; margin:6px 0;">
+            Rp 20.000 /bulan
+        </p>
+        <ul style="color:var(--muted); font-size:14px;">
+            <li>Bot sendiri 24/7</li>
+            <li>Server stabil</li>
+            <li>Full akses fitur</li>
+            <li>Bebas setting bot</li>
+            <li>Bebas add user</li>
+        </ul>
+    </div>
+
+    <div class="price-card">
+        <b style="font-size:18px;">Owner Kuromi</b>
+        <p style="color:var(--pink); font-size:22px; margin:6px 0;">
+            Rp 10.000 /bulan
+        </p>
+        <ul style="color:var(--muted); font-size:14px;">
+            <li>Fitur owner eksklusif</li>
+            <li>Broadcast / Push</li>
+            <li>Custom command</li>
+            <li>Wajib beli JadiBot</li>
+            <li>Prioritas super</li>
+            <li>Full setting bot</li>
+        </ul>
+    </div>
+
+    <div class="price-card">
+        <b style="font-size:18px;">Script Bot</b>
+        <p style="color:var(--pink); font-size:22px; margin:6px 0;">
+            Rp 50.000
+        </p>
+        <ul style="color:var(--muted); font-size:14px;">
+            <li>Full source code</li>
+            <li>Free update otomatis</li>
+            <li>Join Group Info Update</li>
+            <li>Support pemasangan</li>
+        </ul>
+    </div>
+
+</div>
+
+<!-- ====================== PANDUAN JADIBOT ====================== -->
+<section id="panduan-jadibot" style="margin-top:120px;">
+    <h2 style="font-size:32px; font-weight:600; margin-bottom:20px;">
+        Panduan JadiBot Kuromi
+    </h2>
+
+    <p style="color:var(--muted); font-size:15px; max-width:650px;">
+        Fitur <b>JadiBot</b> memungkinkan kamu menjalankan bot WhatsApp menggunakan nomor kamu sendiri,
+        aktif 24/7 tanpa HP harus menyala, dan semua berjalan di server stabil milik Kuromi.
+    </p>
+
+    <div class="glass-card" style="margin-top:30px;">
+
+        <h3 class="gradient" style="font-size:24px; margin-bottom:10px;">Apa itu JadiBot?</h3>
+        <p style="color:var(--muted); font-size:15px; margin-bottom:25px;">
+            JadiBot adalah layanan menjalankan bot WhatsApp pribadi dengan nomor kamu sendiri.
+            Semua proses berjalan otomatis di server, kamu hanya scan QR sekali dan bot langsung online.
+        </p>
+
+        <h3 style="font-size:20px; margin-top:25px;">Fitur JadiBot:</h3>
+        <ul style="color:var(--muted); font-size:15px; line-height:1.7; margin-top:10px;">
+            <li>• Bot aktif 24/7 tanpa HP menyala</li>
+            <li>• Full akses semua fitur premium</li>
+            <li>• Bisa menambah user tanpa batas</li>
+            <li>• Bisa ubah prefix dan setting bot bebas</li>
+            <li>• Custom command (buat fitur sendiri)</li>
+            <li>• Auto update + server stabil</li>
+            <li>• Panel kontrol setting bot</li>
+        </ul>
+
+        <h3 style="font-size:20px; margin-top:30px;">Cara Mengaktifkan JadiBot</h3>
+        <ol style="color:var(--muted); font-size:15px; line-height:1.7; margin-top:10px;">
+            <li>1. Klik tombol chat owner di bawah.</li>
+            <li>2. Pilih paket JadiBot (Rp 20.000/bulan).</li>
+            <li>3. Owner akan kirim QR Login untuk discan.</li>
+            <li>4. Setelah scan, bot kamu langsung aktif.</li>
+            <li>5. Kamu mendapat panel setting bot pribadi.</li>
+        </ol>
+
+        <div style="margin-top:35px; text-align:center;">
+            <a href="https://wa.me/6283190004491?text=Bang%20saya%20ingin%20aktifkan%20JadiBot"
+               class="btn btn-primary"
+               style="font-size:16px; padding:14px 32px;">
+                Aktifkan JadiBot Sekarang →
+            </a>
+        </div>
+
+        <p style="color:var(--muted); margin-top:20px; text-align:center; font-size:14px;">
+            *Ingin coba dulu? Tersedia <b>JadiBot Trial Gratis</b>.
+        </p>
+    </div>
+</section>
+
+<!-- ====================== CTA BELI ====================== -->
+<div class="cta-buy">
+    <h2 style="font-size:28px; margin-bottom:12px;">Ingin membeli paket Kuromi?</h2>
+    <p style="color:var(--muted); font-size:15px; margin-bottom:25px;">
+        Klik tombol di bawah untuk langsung chat Owner Rezza.<br>
+        Pesan otomatis:<br>
+        <b>"Bang mau beli ini itu"</b>
+    </p>
+
+    <a href="https://wa.me/6283190004491?text=Bang%20mau%20beli%20ini%20itu"
+       class="btn btn-primary"
+       style="font-size:16px; padding:14px 30px;">
+        Chat Owner Sekarang →
+    </a>
+</div>
+
+</div>
+
+<!-- ================= FLOATING BUTTON ================= -->
+<a href="https://wa.me/6283190004491?text=Bang%20mau%20beli%20ini%20itu"
+   class="floating-buy">
+    💬 Beli Sekarang
+</a>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+    <div class="container footer-grid">
+        <div>
+            <div class="footer-title">Kuromi Bot</div>
+            <p class="footer-muted">
+                Bot WhatsApp premium dengan lebih dari 1000 fitur AI, admin, downloader,
+                dan hiburan. Stabilitas 24/7 yang membuat semuanya mudah.
+            </p>
+        </div>
+
+        <div>
+            <div class="footer-title">Navigasi</div>
+            <p class="footer-muted"><a href="#features">Fitur</a></p>
+            <p class="footer-muted"><a href="#pricing">Harga</a></p>
+            <p class="footer-muted"><a href="#panduan-jadibot">Panduan JadiBot</a></p>
+            <p class="footer-muted"><a href="https://chat.whatsapp.com/G7SiClGE7tO8SrOlxebJDL?mode=wwt">Group Bot</a></p>
+        </div>
+
+        <div>
+            <div class="footer-title">Kontak</div>
+            <p class="footer-muted"><a href="https://wa.me/6283190004491">WhatsApp Owner</a></p>
+            <p class="footer-muted"><a href="https://www.instagram.com/kuromi_owner">Instagram</a></p>
+            <p class="footer-muted"><a href="https://www.tiktok.com/@sanz.co99">TikTok</a></p>
+        </div>
+    </div>
+
+    <div class="footer-bottom">© 2025 Kuromi Bot — Made by Rezza</div>
+</footer>
+
+<script>
+/* ANIMASI SCROLL */
+const animated = document.querySelectorAll(".glass-card, .feature-box, .price-card, .cta-buy");
+const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+        if(e.isIntersecting){
+            e.target.style.opacity = 1;
+            e.target.style.transform = "translateY(0)";
+        }
+    })
+},{threshold:0.25});
+
+animated.forEach(el=>{
+    el.style.opacity = 0;
+    el.style.transform = "translateY(40px)";
+    el.style.transition = ".6s ease";
+    obs.observe(el);
+});
+</script>
+
+</body>
+</html>
